@@ -1,78 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BraidBook — Hair Plait Booking</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BraidBook — Plait Booking</title>
 <style>
-:root{--ink:#241b20;--muted:#766a70;--bg:#fff8f5;--card:#fff;--accent:#8b4f68;--soft:#f3e3e8;--line:#eadde1}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-.app{max-width:430px;margin:auto;min-height:100vh;background:var(--bg);box-shadow:0 0 30px #0001}
-header{padding:22px 20px 14px;background:#fff;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;font-size:23px}.brand span{color:var(--accent)}
-.tag{font-size:12px;color:var(--muted);margin-top:3px}
-main{padding:18px 16px 90px}.hero{background:linear-gradient(135deg,#f1dbe3,#fff);padding:20px;border-radius:22px;margin-bottom:18px}
-.hero h1{font-size:28px;line-height:1.05;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:14px}
-.search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;font-size:15px;margin:14px 0 18px}
-h2{font-size:18px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;cursor:pointer}.pic{height:125px;background:linear-gradient(135deg,#d8b0be,#8b4f68);display:flex;align-items:center;justify-content:center;color:#fff;font-size:42px}.card-body{padding:11px}.name{font-weight:700;font-size:14px}.price{color:var(--accent);font-weight:700;font-size:13px;margin-top:4px}.meta{font-size:11px;color:var(--muted);margin-top:3px}
-button{border:0;border-radius:13px;padding:12px 15px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
-.back{background:transparent;color:var(--accent);padding:0;width:auto;margin:0 0 15px}
-.option{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px;margin:8px 0}.option input{accent-color:var(--accent)}
-.summary{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:15px}.row{display:flex;justify-content:space-between;padding:7px 0}.total{font-weight:800;border-top:1px solid var(--line);margin-top:5px;padding-top:12px}
-nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px}nav button{background:none;color:var(--muted);margin:0;padding:5px;font-size:11px}nav button.active{color:var(--accent)}
-.small{font-size:12px;color:var(--muted)}.success{background:#e9f5ec;border:1px solid #cfe7d3;padding:14px;border-radius:14px;margin-top:15px}
+:root{--rose:#8e4865;--rose2:#f5e6ec;--ink:#231b20;--muted:#786d72;--bg:#fff9f7;--card:#fff;--line:#eadfe2;--green:#2e7d52}
+*{box-sizing:border-box}body{margin:0;background:#eee7e8;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}.phone{max-width:440px;min-height:100vh;margin:auto;background:var(--bg);position:relative;overflow:hidden}
+.top{padding:20px 18px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topline{display:flex;align-items:center;justify-content:space-between}.logo{font-size:23px;font-weight:900}.logo i{font-style:normal;color:var(--rose)}.avatar{width:38px;height:38px;border-radius:50%;background:var(--rose2);display:grid;place-items:center;font-weight:800;color:var(--rose)}
+main{padding:18px 16px 100px}.hero{padding:22px;border-radius:24px;background:linear-gradient(135deg,#f0d8e1,#fff);margin-bottom:18px}.hero .eyebrow{text-transform:uppercase;letter-spacing:1.4px;font-size:10px;font-weight:800;color:var(--rose)}.hero h1{font-size:31px;line-height:1.02;margin:8px 0}.hero p{font-size:14px;color:var(--muted);margin:0}.search{width:100%;padding:13px 15px;border:1px solid var(--line);background:#fff;border-radius:15px;outline:none}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}.sectionhead h2{margin:0;font-size:18px}.link{color:var(--rose);font-weight:700;font-size:12px;background:none;border:0;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.style{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}.stylepic{height:130px;background:linear-gradient(145deg,#d8b3c0,#8e4865);display:grid;place-items:center;color:white;font-size:48px}.stylebody{padding:11px}.stylebody b{font-size:14px}.price{color:var(--rose);font-weight:800;font-size:13px;margin-top:4px}.meta{font-size:11px;color:var(--muted);margin-top:2px}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:2px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-size:12px}.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.back{background:none;border:0;color:var(--rose);font-weight:800;padding:0;margin-bottom:13px}.detailpic{height:210px;border-radius:22px;background:linear-gradient(145deg,#d8b3c0,#8e4865);display:grid;place-items:center;color:white;font-size:75px}.detail h1{font-size:26px;margin:15px 0 5px}.rating{font-size:12px;color:#9a5b22}.muted{color:var(--muted);font-size:13px}.option{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:8px 0}.option input{accent-color:var(--rose)}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:15px 0}.row{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}.total{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-weight:900;font-size:15px}.cta{width:100%;border:0;border-radius:14px;background:var(--rose);color:#fff;padding:14px;font-weight:850;cursor:pointer}.secondary{width:100%;border:1px solid var(--rose);border-radius:14px;background:#fff;color:var(--rose);padding:13px;font-weight:800;margin-top:9px}
+.notice{padding:14px;border-radius:15px;background:#eaf5ee;border:1px solid #cce4d3;color:#245e3e;font-size:13px}.empty{text-align:center;padding:40px 15px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:4px}nav button b{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--rose)}
+.profilecard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.profiletop{display:flex;align-items:center;gap:12px}.bigavatar{width:58px;height:58px;border-radius:50%;background:var(--rose2);display:grid;place-items:center;color:var(--rose);font-size:21px;font-weight:900}.profiletop h2{margin:0 0 3px}.setting{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.setting:last-child{border:0}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-100px);background:#231b20;color:#fff;padding:12px 15px;border-radius:12px;font-size:12px;z-index:20;transition:.3s}.toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="app">
-<header><div class="brand">Braid<span>Book</span></div><div class="tag">Book your next plait with ease</div></header>
-<main id="screen"></main>
+<div class="phone">
+<div class="toast" id="toast"></div>
+<header class="top"><div class="topline"><div class="logo">Braid<i>Book</i></div><div class="avatar" onclick="profile()">JD</div></div></header>
+<main id="app"></main>
 <nav>
-<button class="active" onclick="home()">Home</button>
-<button onclick="bookings()">Bookings</button>
-<button onclick="profile()">Profile</button>
+<button id="navHome" class="active" onclick="home()"><b>⌂</b>Home</button>
+<button id="navBookings" onclick="bookings()"><b>▣</b>Bookings</button>
+<button id="navProfile" onclick="profile()"><b>◯</b>Profile</button>
 </nav>
 </div>
 <script>
 const styles=[
-{name:"Knotless Braids",price:85,time:"3–4 hrs",icon:"♧"},
-{name:"Box Braids",price:75,time:"3–5 hrs",icon:"✦"},
-{name:"Fulani Braids",price:95,time:"3–4 hrs",icon:"✺"},
-{name:"Stitch Cornrows",price:55,time:"1.5–2 hrs",icon:"≋"},
-{name:"Boho Braids",price:110,time:"4–5 hrs",icon:"❋"},
-{name:"Kids Braids",price:50,time:"2–3 hrs",icon:"♡"}
+{id:1,name:"Knotless Braids",price:85,time:"3–4 hrs",icon:"♧",cat:"Popular"},
+{id:2,name:"Box Braids",price:75,time:"3–5 hrs",icon:"✦",cat:"Popular"},
+{id:3,name:"Fulani Braids",price:95,time:"3–4 hrs",icon:"✺",cat:"Trendy"},
+{id:4,name:"Stitch Cornrows",price:55,time:"1.5–2 hrs",icon:"≋",cat:"Cornrows"},
+{id:5,name:"Boho Braids",price:110,time:"4–5 hrs",icon:"❋",cat:"Trendy"},
+{id:6,name:"Kids Braids",price:50,time:"2–3 hrs",icon:"♡",cat:"Kids"}
 ];
-function home(){
-screen.innerHTML=`<section class="hero"><h1>Your hair.<br>Your style.</h1><p>Choose a plait style, customise it and book your appointment.</p></section>
-<input class="search" placeholder="Search braids or styles…" oninput="filterStyles(this.value)">
-<h2>Popular styles</h2><div id="cards" class="grid"></div>`;
-renderStyles(styles);
-}
-function renderStyles(list){
-cards.innerHTML=list.map((s,i)=>`<div class="card" onclick="details(${styles.indexOf(s)})"><div class="pic">${s.icon}</div><div class="card-body"><div class="name">${s.name}</div><div class="price">£${s.price}</div><div class="meta">${s.time}</div></div></div>`).join('');
-}
-function filterStyles(q){renderStyles(styles.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())))}
-function details(i){
-const s=styles[i];
-screen.innerHTML=`<button class="back" onclick="home()">← Back</button><h2>${s.name}</h2>
-<div class="pic" style="height:190px;border-radius:20px">${s.icon}</div>
-<p class="small">Professional braiding service · ${s.time}</p>
-<h2>Choose length</h2><label class="option">Shoulder length <input type="radio" name="len" checked></label><label class="option">Mid-back <input type="radio" name="len"></label><label class="option">Waist length <input type="radio" name="len"></label>
-<h2>Appointment</h2><input class="search" type="date" id="date"><select class="search" id="time"><option>09:00</option><option>11:00</option><option>13:30</option><option>16:00</option></select>
-<div class="summary"><div class="row"><span>${s.name}</span><b>£${s.price}</b></div><div class="row"><span>Deposit</span><span>£${Math.round(s.price*.25)}</span></div><div class="row total"><span>Total today</span><b>£${Math.round(s.price*.25)}</b></div></div>
-<button onclick="confirmBooking('${s.name}',${s.price})">Book & pay deposit</button>`;
-}
-function confirmBooking(name,price){
-const d=document.getElementById('date').value||'your selected date',t=document.getElementById('time').value;
-localStorage.setItem('booking',JSON.stringify({name,price,date:d,time:t}));
-screen.innerHTML=`<button class="back" onclick="home()">← Home</button><h2>Booking confirmed 🎉</h2><div class="success"><b>${name}</b><br>${d} at ${t}<br>Deposit: £${Math.round(price*.25)}</div><p class="small">A confirmation message would be sent to the customer here. This prototype stores the booking on this device.</p><button onclick="bookings()">View booking</button>`;
-}
-function bookings(){
-const b=JSON.parse(localStorage.getItem('booking')||'null');
-screen.innerHTML=b?`<h2>My booking</h2><div class="summary"><div class="name">${b.name}</div><div class="row"><span>Date</span><span>${b.date}</span></div><div class="row"><span>Time</span><span>${b.time}</span></div><div class="row"><span>Price</span><span>£${b.price}</span></div><div class="row total"><span>Status</span><b>Confirmed</b></div></div>`:`<h2>No bookings yet</h2><p class="small">Your upcoming appointments will appear here.</p><button onclick="home()">Browse styles</button>`;
-}
-function profile(){screen.innerHTML=`<h2>My profile</h2><div class="summary"><div class="row"><span>Name</span><b>Customer</b></div><div class="row"><span>Phone</span><span>Not set</span></div><div class="row"><span>Notifications</span><span>On</span></div></div><button onclick="alert('Profile editing can be connected to a real account in the next version.')">Edit profile</button>`}
+let selected=null,filter="All";
+const money=n=>"£"+n.toFixed(2).replace(".00","");
+function setNav(active){["navHome","navBookings","navProfile"].forEach(x=>document.getElementById(x).classList.remove("active"));document.getElementById(active).classList.add("active")}
+function home(){setNav("navHome");app.innerHTML=`<section class="hero"><div class="eyebrow">Hair appointments made easy</div><h1>Find your next<br>perfect plait.</h1><p>Pick a style, choose your length and secure your appointment in minutes.</p></section>
+<input id="q" class="search" placeholder="Search braid styles…" oninput="render()">
+<div class="sectionhead"><h2>Browse styles</h2><button class="link" onclick="filter='All';render()">See all</button></div>
+<div class="chips">${["All","Popular","Trendy","Cornrows","Kids"].map(x=>`<button class="chip ${filter===x?"on":""}" onclick="filter='${x}';render()">${x}</button>`).join("")}</div>
+<div class="sectionhead"><h2>Available services</h2><span class="muted">6 styles</span></div><div id="grid" class="grid"></div>`;render()}
+function render(){let q=(document.getElementById("q")?.value||"").toLowerCase();let list=styles.filter(s=>(filter==="All"||s.cat===filter)&&s.name.toLowerCase().includes(q));document.getElementById("grid").innerHTML=list.map(s=>`<article class="style" onclick="detail(${s.id})"><div class="stylepic">${s.icon}</div><div class="stylebody"><b>${s.name}</b><div class="price">${money(s.price)}</div><div class="meta">${s.time} · ${s.cat}</div></div></article>`).join("")||`<div class="empty" style="grid-column:1/-1">No styles found.</div>`}
+function detail(id){selected=styles.find(s=>s.id===id);setNav("navHome");app.innerHTML=`<button class="back" onclick="home()">← Back to styles</button><div class="detailpic">${selected.icon}</div><section class="detail"><h1>${selected.name}</h1><div class="rating">★ 4.9 · Professional braiding service</div><p class="muted">${selected.time} · From ${money(selected.price)}</p>
+<div class="sectionhead"><h2>1. Choose length</h2></div><div id="lengths">${["Shoulder length","Mid-back","Waist length"].map((x,i)=>`<label class="option">${x}<input type="radio" name="length" value="${i}" ${i===0?"checked":""}></label>`).join("")}</div>
+<div class="sectionhead"><h2>2. Appointment</h2></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Time</label><select id="time"><option>09:00</option><option>11:00</option><option>13:30</option><option>16:00</option></select></div>
+<div class="sectionhead"><h2>3. Your price</h2></div><div class="summary"><div class="row"><span>Service</span><b>${money(selected.price)}</b></div><div class="row"><span>Length adjustment</span><span id="adj">£0</span></div><div class="row"><span>Deposit (25%)</span><span id="dep">${money(selected.price*.25)}</span></div><div class="row total"><span>Pay today</span><span id="today">${money(selected.price*.25)}</span></div></div>
+<button class="cta" onclick="confirmBooking()">Confirm & pay deposit</button><button class="secondary" onclick="home()">Choose another style</button></section>`;
+document.getElementById("date").value=new Date(Date.now()+86400000).toISOString().slice(0,10);document.querySelectorAll('input[name="length"]').forEach(r=>r.onchange=updatePrice)}
+function updatePrice(){let i=+document.querySelector('input[name="length"]:checked').value;let extra=[0,10,20][i],total=selected.price+extra;document.getElementById("adj").textContent=money(extra);document.getElementById("dep").textContent=money(total*.25);document.getElementById("today").textContent=money(total*.25)}
+function confirmBooking(){let length=["Shoulder length","Mid-back","Waist length"][+document.querySelector('input[name="length"]:checked').value],date=document.getElementById("date").value,time=document.getElementById("time").value,extra=[0,10,20][+document.querySelector('input[name="length"]:checked').value],total=selected.price+extra,b={id:Date.now(),style:selected.name,price:total,deposit:total*.25,length,date,time,status:"Confirmed"};localStorage.setItem("braidbook_booking",JSON.stringify(b));app.innerHTML=`<button class="back" onclick="home()">← Home</button><div class="notice">✓ Your appointment is confirmed.</div><h1 style="font-size:27px;margin:20px 0 8px">You're booked! 🎉</h1><p class="muted">Your ${selected.name.toLowerCase()} appointment has been saved on this device.</p><div class="summary"><div class="row"><span>Style</span><b>${b.style}</b></div><div class="row"><span>Length</span><span>${b.length}</span></div><div class="row"><span>Date</span><span>${b.date}</span></div><div class="row"><span>Time</span><span>${b.time}</span></div><div class="row"><span>Appointment total</span><span>${money(b.price)}</span></div><div class="row total"><span>Deposit paid</span><span>${money(b.deposit)}</span></div></div><button class="cta" onclick="bookings()">View my booking</button>`;toast("Booking confirmed")}
+function bookings(){setNav("navBookings");let b=JSON.parse(localStorage.getItem("braidbook_booking")||"null");app.innerHTML=`<h1 style="font-size:27px;margin:5px 0">My bookings</h1><p class="muted">Keep track of your upcoming appointments.</p>${b?`<div class="summary"><div class="notice">✓ ${b.status}</div><h2>${b.style}</h2><div class="row"><span>Length</span><span>${b.length}</span></div><div class="row"><span>Date</span><span>${b.date}</span></div><div class="row"><span>Time</span><span>${b.time}</span></div><div class="row"><span>Total</span><span>${money(b.price)}</span></div><div class="row total"><span>Deposit</span><span>${money(b.deposit)}</span></div></div><button class="secondary" onclick="home()">Book another appointment</button>`:`<div class="empty"><div style="font-size:45px">▣</div><h2>No bookings yet</h2><p>Choose a braid style to get started.</p><button class="cta" onclick="home()">Browse styles</button></div>`}
+function profile(){setNav("navProfile");app.innerHTML=`<h1 style="font-size:27px;margin:5px 0">My profile</h1><p class="muted">Your customer details and preferences.</p><div class="profilecard"><div class="profiletop"><div class="bigavatar">JD</div><div><h2>Jane Doe</h2><div class="muted">jane@example.com</div></div></div><div style="margin-top:16px"><div class="setting"><span>Phone</span><b>07•• ••• ••••</b></div><div class="setting"><span>Preferred service</span><b>Braids</b></div><div class="setting"><span>Booking reminders</span><b>On</b></div><div class="setting"><span>Saved payments</span><b>•••• 4242</b></div></div></div><button class="cta" style="margin-top:14px" onclick="toast('Profile editing is ready for connection to a real account')">Edit profile</button>`}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2200)}
 home();
 </script>
 </body>
