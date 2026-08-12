@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BraidBook — Hair Plait Booking</title>
+<style>
+:root{--ink:#241b20;--muted:#766a70;--bg:#fff8f5;--card:#fff;--accent:#8b4f68;--soft:#f3e3e8;--line:#eadde1}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+.app{max-width:430px;margin:auto;min-height:100vh;background:var(--bg);box-shadow:0 0 30px #0001}
+header{padding:22px 20px 14px;background:#fff;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:23px}.brand span{color:var(--accent)}
+.tag{font-size:12px;color:var(--muted);margin-top:3px}
+main{padding:18px 16px 90px}.hero{background:linear-gradient(135deg,#f1dbe3,#fff);padding:20px;border-radius:22px;margin-bottom:18px}
+.hero h1{font-size:28px;line-height:1.05;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:14px}
+.search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;font-size:15px;margin:14px 0 18px}
+h2{font-size:18px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;cursor:pointer}.pic{height:125px;background:linear-gradient(135deg,#d8b0be,#8b4f68);display:flex;align-items:center;justify-content:center;color:#fff;font-size:42px}.card-body{padding:11px}.name{font-weight:700;font-size:14px}.price{color:var(--accent);font-weight:700;font-size:13px;margin-top:4px}.meta{font-size:11px;color:var(--muted);margin-top:3px}
+button{border:0;border-radius:13px;padding:12px 15px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+.back{background:transparent;color:var(--accent);padding:0;width:auto;margin:0 0 15px}
+.option{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px;margin:8px 0}.option input{accent-color:var(--accent)}
+.summary{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:15px}.row{display:flex;justify-content:space-between;padding:7px 0}.total{font-weight:800;border-top:1px solid var(--line);margin-top:5px;padding-top:12px}
+nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px}nav button{background:none;color:var(--muted);margin:0;padding:5px;font-size:11px}nav button.active{color:var(--accent)}
+.small{font-size:12px;color:var(--muted)}.success{background:#e9f5ec;border:1px solid #cfe7d3;padding:14px;border-radius:14px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">Braid<span>Book</span></div><div class="tag">Book your next plait with ease</div></header>
+<main id="screen"></main>
+<nav>
+<button class="active" onclick="home()">Home</button>
+<button onclick="bookings()">Bookings</button>
+<button onclick="profile()">Profile</button>
+</nav>
+</div>
+<script>
+const styles=[
+{name:"Knotless Braids",price:85,time:"3–4 hrs",icon:"♧"},
+{name:"Box Braids",price:75,time:"3–5 hrs",icon:"✦"},
+{name:"Fulani Braids",price:95,time:"3–4 hrs",icon:"✺"},
+{name:"Stitch Cornrows",price:55,time:"1.5–2 hrs",icon:"≋"},
+{name:"Boho Braids",price:110,time:"4–5 hrs",icon:"❋"},
+{name:"Kids Braids",price:50,time:"2–3 hrs",icon:"♡"}
+];
+function home(){
+screen.innerHTML=`<section class="hero"><h1>Your hair.<br>Your style.</h1><p>Choose a plait style, customise it and book your appointment.</p></section>
+<input class="search" placeholder="Search braids or styles…" oninput="filterStyles(this.value)">
+<h2>Popular styles</h2><div id="cards" class="grid"></div>`;
+renderStyles(styles);
+}
+function renderStyles(list){
+cards.innerHTML=list.map((s,i)=>`<div class="card" onclick="details(${styles.indexOf(s)})"><div class="pic">${s.icon}</div><div class="card-body"><div class="name">${s.name}</div><div class="price">£${s.price}</div><div class="meta">${s.time}</div></div></div>`).join('');
+}
+function filterStyles(q){renderStyles(styles.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())))}
+function details(i){
+const s=styles[i];
+screen.innerHTML=`<button class="back" onclick="home()">← Back</button><h2>${s.name}</h2>
+<div class="pic" style="height:190px;border-radius:20px">${s.icon}</div>
+<p class="small">Professional braiding service · ${s.time}</p>
+<h2>Choose length</h2><label class="option">Shoulder length <input type="radio" name="len" checked></label><label class="option">Mid-back <input type="radio" name="len"></label><label class="option">Waist length <input type="radio" name="len"></label>
+<h2>Appointment</h2><input class="search" type="date" id="date"><select class="search" id="time"><option>09:00</option><option>11:00</option><option>13:30</option><option>16:00</option></select>
+<div class="summary"><div class="row"><span>${s.name}</span><b>£${s.price}</b></div><div class="row"><span>Deposit</span><span>£${Math.round(s.price*.25)}</span></div><div class="row total"><span>Total today</span><b>£${Math.round(s.price*.25)}</b></div></div>
+<button onclick="confirmBooking('${s.name}',${s.price})">Book & pay deposit</button>`;
+}
+function confirmBooking(name,price){
+const d=document.getElementById('date').value||'your selected date',t=document.getElementById('time').value;
+localStorage.setItem('booking',JSON.stringify({name,price,date:d,time:t}));
+screen.innerHTML=`<button class="back" onclick="home()">← Home</button><h2>Booking confirmed 🎉</h2><div class="success"><b>${name}</b><br>${d} at ${t}<br>Deposit: £${Math.round(price*.25)}</div><p class="small">A confirmation message would be sent to the customer here. This prototype stores the booking on this device.</p><button onclick="bookings()">View booking</button>`;
+}
+function bookings(){
+const b=JSON.parse(localStorage.getItem('booking')||'null');
+screen.innerHTML=b?`<h2>My booking</h2><div class="summary"><div class="name">${b.name}</div><div class="row"><span>Date</span><span>${b.date}</span></div><div class="row"><span>Time</span><span>${b.time}</span></div><div class="row"><span>Price</span><span>£${b.price}</span></div><div class="row total"><span>Status</span><b>Confirmed</b></div></div>`:`<h2>No bookings yet</h2><p class="small">Your upcoming appointments will appear here.</p><button onclick="home()">Browse styles</button>`;
+}
+function profile(){screen.innerHTML=`<h2>My profile</h2><div class="summary"><div class="row"><span>Name</span><b>Customer</b></div><div class="row"><span>Phone</span><span>Not set</span></div><div class="row"><span>Notifications</span><span>On</span></div></div><button onclick="alert('Profile editing can be connected to a real account in the next version.')">Edit profile</button>`}
+home();
+</script>
+</body>
+</html>
